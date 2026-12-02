@@ -1,0 +1,92 @@
+{
+  "input_schema": "messi.manager-public-history32/1",
+  "dtype": "float64",
+  "feature_names": [
+    "bias",
+    "score_delta",
+    "own_score",
+    "opponent_score",
+    "regulation_progress",
+    "own_control",
+    "opponent_control",
+    "loose_ball",
+    "ball_x",
+    "ball_y",
+    "ball_vx",
+    "ball_vy",
+    "ball_height",
+    "ball_live",
+    "own_mean_x",
+    "own_mean_y",
+    "own_width",
+    "own_mean_vx",
+    "own_mean_vy",
+    "opponent_mean_x",
+    "opponent_mean_y",
+    "opponent_width",
+    "opponent_mean_vx",
+    "opponent_mean_vy",
+    "own_stamina",
+    "opponent_stamina",
+    "own_active",
+    "opponent_active",
+    "history_own_depth",
+    "history_opponent_depth",
+    "history_opponent_width",
+    "history_ball_x"
+  ],
+  "goal_names": [
+    "line_height",
+    "width",
+    "ball_side_pressure",
+    "forward_retreat"
+  ],
+  "models": {
+    "g3": {
+      "file": "g3.npz",
+      "export_sha256": "5247b0b13fca7194b02352e8fc5056ed0e4290b6d7f156d54da24008c1df494d",
+      "training_checkpoint_sha256": "28a2f69bfeca612d7cfb4be22d7483022e5f99749b129efc74b63355fc3fc121",
+      "decision_sha256": "06c3372c7d4e2e5417c57f7971903198210f81ade37728d37687b8d47cb7d58b",
+      "training_optimizer_step": 88,
+      "screen": {
+        "draws": 12,
+        "goals_against": 53,
+        "goals_for": 99,
+        "losses": 6,
+        "matches": 40,
+        "points": 78,
+        "wins": 22
+      },
+      "zero_points": 78,
+      "rule_points": 65,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45297,
+        "maximum_absolute_error": 6.938893903907228e-18
+      }
+    },
+    "g4": {
+      "file": "g4.npz",
+      "export_sha256": "131c202b48572aec40c405841ca34344926c67b2e71cbe662d7397a9b2539fc1",
+      "training_checkpoint_sha256": "7ffd1afe7e2e5b6673b6597ba8adf02820dfed17c8a1bfafd8055ceab661912a",
+      "decision_sha256": "95b2c21792429ffebdc91731db212ae3177704cc6951fd5b74fa60c7185396c8",
+      "training_optimizer_step": 108,
+      "screen": {
+        "draws": 9,
+        "goals_against": 35,
+        "goals_for": 74,
+        "losses": 9,
+        "matches": 40,
+        "points": 75,
+        "wins": 22
+      },
+      "zero_points": 58,
+      "rule_points": 72,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45324,
+        "maximum_absolute_error": 6.938893903907228e-18
+      }
+    }
+  }
+}
