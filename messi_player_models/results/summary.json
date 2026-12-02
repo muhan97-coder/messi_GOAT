@@ -1,0 +1,555 @@
+{
+  "alonso_3421": {
+    "role": "registered_incumbent",
+    "opponent_vs_manager": {
+      "g3": {
+        "games": 8,
+        "wins": 1,
+        "draws": 1,
+        "losses": 6,
+        "goals_for": 11,
+        "goals_against": 22,
+        "points": 4
+      },
+      "g4": {
+        "games": 8,
+        "wins": 1,
+        "draws": 2,
+        "losses": 5,
+        "goals_for": 2,
+        "goals_against": 17,
+        "points": 5
+      }
+    }
+  },
+  "inverted_4231": {
+    "role": "registered_incumbent",
+    "opponent_vs_manager": {
+      "g3": {
+        "games": 8,
+        "wins": 1,
+        "draws": 3,
+        "losses": 4,
+        "goals_for": 11,
+        "goals_against": 17,
+        "points": 6
+      },
+      "g4": {
+        "games": 8,
+        "wins": 2,
+        "draws": 1,
+        "losses": 5,
+        "goals_for": 7,
+        "goals_against": 15,
+        "points": 7
+      }
+    }
+  },
+  "positional_433_anchor": {
+    "role": "registered_incumbent",
+    "opponent_vs_manager": {
+      "g3": {
+        "games": 8,
+        "wins": 1,
+        "draws": 4,
+        "losses": 3,
+        "goals_for": 9,
+        "goals_against": 18,
+        "points": 7
+      },
+      "g4": {
+        "games": 8,
+        "wins": 1,
+        "draws": 3,
+        "losses": 4,
+        "goals_for": 9,
+        "goals_against": 12,
+        "points": 6
+      }
+    }
+  },
+  "positional_433_confirmed": {
+    "role": "registered_incumbent",
+    "opponent_vs_manager": {
+      "g3": {
+        "games": 8,
+        "wins": 1,
+        "draws": 2,
+        "losses": 5,
+        "goals_for": 7,
+        "goals_against": 17,
+        "points": 5
+      },
+      "g4": {
+        "games": 8,
+        "wins": 3,
+        "draws": 2,
+        "losses": 3,
+        "goals_for": 6,
+        "goals_against": 10,
+        "points": 11
+      }
+    },
+    "selection": {
+      "trial": 6,
+      "outcome": "both_stages_confirmed",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 12,
+          "draws": 2,
+          "losses": 2,
+          "goals_for": 39,
+          "goals_against": 19,
+          "points": 38
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 7,
+          "draws": 2,
+          "losses": 7,
+          "goals_for": 28,
+          "goals_against": 35,
+          "points": 23
+        }
+      },
+      "confirm": {
+        "challenger": {
+          "games": 32,
+          "wins": 23,
+          "draws": 3,
+          "losses": 6,
+          "goals_for": 75,
+          "goals_against": 37,
+          "points": 72
+        },
+        "incumbent": {
+          "games": 32,
+          "wins": 11,
+          "draws": 11,
+          "losses": 10,
+          "goals_for": 55,
+          "goals_against": 52,
+          "points": 44
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": true
+        },
+        "confirm": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": true
+        },
+        "confirmation_one_sided_sign_flip_p": 0.011986851692199707,
+        "confirmation_probability_pass": true
+      }
+    }
+  },
+  "pivot_central_4231": {
+    "role": "registered_incumbent",
+    "opponent_vs_manager": {
+      "g3": {
+        "games": 8,
+        "wins": 2,
+        "draws": 2,
+        "losses": 4,
+        "goals_for": 15,
+        "goals_against": 25,
+        "points": 8
+      },
+      "g4": {
+        "games": 8,
+        "wins": 2,
+        "draws": 1,
+        "losses": 5,
+        "goals_for": 11,
+        "goals_against": 20,
+        "points": 7
+      }
+    }
+  },
+  "trained_ratio2_alonso_3421": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 1,
+      "outcome": "confirmation_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 5,
+          "draws": 6,
+          "losses": 5,
+          "goals_for": 29,
+          "goals_against": 29,
+          "points": 21
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 2,
+          "draws": 5,
+          "losses": 9,
+          "goals_for": 24,
+          "goals_against": 31,
+          "points": 11
+        }
+      },
+      "confirm": {
+        "challenger": {
+          "games": 32,
+          "wins": 5,
+          "draws": 7,
+          "losses": 20,
+          "goals_for": 41,
+          "goals_against": 68,
+          "points": 22
+        },
+        "incumbent": {
+          "games": 32,
+          "wins": 10,
+          "draws": 8,
+          "losses": 14,
+          "goals_for": 56,
+          "goals_against": 73,
+          "points": 38
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": true
+        },
+        "confirm": {
+          "attack_retained": false,
+          "no_goals_against_increase": true,
+          "strict_points_gain": false
+        },
+        "confirmation_one_sided_sign_flip_p": 0.9457006454467773,
+        "confirmation_probability_pass": false
+      }
+    }
+  },
+  "trained_ratio3_alonso_3421": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 10,
+      "outcome": "screening_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 2,
+          "draws": 5,
+          "losses": 9,
+          "goals_for": 19,
+          "goals_against": 34,
+          "points": 11
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 2,
+          "draws": 5,
+          "losses": 9,
+          "goals_for": 24,
+          "goals_against": 31,
+          "points": 11
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": false,
+          "no_goals_against_increase": false,
+          "strict_points_gain": false
+        }
+      }
+    }
+  },
+  "trained_ratio2_inverted_4231": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 11,
+      "outcome": "confirmation_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 6,
+          "draws": 6,
+          "losses": 4,
+          "goals_for": 29,
+          "goals_against": 25,
+          "points": 24
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 6,
+          "draws": 4,
+          "losses": 6,
+          "goals_for": 26,
+          "goals_against": 26,
+          "points": 22
+        }
+      },
+      "confirm": {
+        "challenger": {
+          "games": 32,
+          "wins": 11,
+          "draws": 4,
+          "losses": 17,
+          "goals_for": 41,
+          "goals_against": 49,
+          "points": 37
+        },
+        "incumbent": {
+          "games": 32,
+          "wins": 14,
+          "draws": 6,
+          "losses": 12,
+          "goals_for": 60,
+          "goals_against": 53,
+          "points": 48
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": true
+        },
+        "confirm": {
+          "attack_retained": false,
+          "no_goals_against_increase": true,
+          "strict_points_gain": false
+        },
+        "confirmation_one_sided_sign_flip_p": 0.8159520328044891,
+        "confirmation_probability_pass": false
+      }
+    }
+  },
+  "trained_ratio3_inverted_4231": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 4,
+      "outcome": "screening_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 6,
+          "draws": 4,
+          "losses": 6,
+          "goals_for": 26,
+          "goals_against": 26,
+          "points": 22
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 6,
+          "draws": 4,
+          "losses": 6,
+          "goals_for": 26,
+          "goals_against": 26,
+          "points": 22
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": false
+        }
+      }
+    }
+  },
+  "trained_ratio2_positional_433": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 5,
+      "outcome": "screening_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 5,
+          "draws": 5,
+          "losses": 6,
+          "goals_for": 23,
+          "goals_against": 23,
+          "points": 20
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 7,
+          "draws": 2,
+          "losses": 7,
+          "goals_for": 28,
+          "goals_against": 35,
+          "points": 23
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": false
+        }
+      }
+    }
+  },
+  "trained_ratio2_pivot_central_4231": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 15,
+      "outcome": "confirmation_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 5,
+          "draws": 7,
+          "losses": 4,
+          "goals_for": 30,
+          "goals_against": 28,
+          "points": 22
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 4,
+          "draws": 1,
+          "losses": 11,
+          "goals_for": 30,
+          "goals_against": 35,
+          "points": 13
+        }
+      },
+      "confirm": {
+        "challenger": {
+          "games": 32,
+          "wins": 10,
+          "draws": 8,
+          "losses": 14,
+          "goals_for": 52,
+          "goals_against": 60,
+          "points": 38
+        },
+        "incumbent": {
+          "games": 32,
+          "wins": 8,
+          "draws": 8,
+          "losses": 16,
+          "goals_for": 50,
+          "goals_against": 64,
+          "points": 32
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": true
+        },
+        "confirm": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": true
+        },
+        "confirmation_one_sided_sign_flip_p": 0.3177657127380371,
+        "confirmation_probability_pass": false
+      }
+    }
+  },
+  "trained_ratio3_pivot_central_4231": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 16,
+      "outcome": "confirmation_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 8,
+          "draws": 2,
+          "losses": 6,
+          "goals_for": 30,
+          "goals_against": 25,
+          "points": 26
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 4,
+          "draws": 1,
+          "losses": 11,
+          "goals_for": 30,
+          "goals_against": 35,
+          "points": 13
+        }
+      },
+      "confirm": {
+        "challenger": {
+          "games": 32,
+          "wins": 11,
+          "draws": 7,
+          "losses": 14,
+          "goals_for": 60,
+          "goals_against": 66,
+          "points": 40
+        },
+        "incumbent": {
+          "games": 32,
+          "wins": 14,
+          "draws": 7,
+          "losses": 11,
+          "goals_for": 59,
+          "goals_against": 54,
+          "points": 49
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": true,
+          "no_goals_against_increase": true,
+          "strict_points_gain": true
+        },
+        "confirm": {
+          "attack_retained": true,
+          "no_goals_against_increase": false,
+          "strict_points_gain": false
+        },
+        "confirmation_one_sided_sign_flip_p": 0.8066282272338867,
+        "confirmation_probability_pass": false
+      }
+    }
+  },
+  "trained_ratio3_positional_433": {
+    "role": "ratio_trained_challenger",
+    "selection": {
+      "trial": 14,
+      "outcome": "screening_criteria_not_met",
+      "screen": {
+        "challenger": {
+          "games": 16,
+          "wins": 8,
+          "draws": 4,
+          "losses": 4,
+          "goals_for": 31,
+          "goals_against": 19,
+          "points": 28
+        },
+        "incumbent": {
+          "games": 16,
+          "wins": 12,
+          "draws": 2,
+          "losses": 2,
+          "goals_for": 39,
+          "goals_against": 19,
+          "points": 38
+        }
+      },
+      "checks": {
+        "screen": {
+          "attack_retained": false,
+          "no_goals_against_increase": true,
+          "strict_points_gain": false
+        }
+      }
+    }
+  }
+}
