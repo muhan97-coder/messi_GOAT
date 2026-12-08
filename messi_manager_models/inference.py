@@ -1,4 +1,4 @@
-"""Deterministic inference for the G3 and G4 spatial managers (NumPy only)."""
+"""Deterministic inference for the bundled spatial managers (NumPy only)."""
 
 import hashlib
 import json

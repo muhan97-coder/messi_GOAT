@@ -1,21 +1,42 @@
 # MESSI football managers and player tactics
 
-This release includes two manager policies and thirteen player policies. The [player tactics](#player-tactics) include separate registry and ratio-trained selections.
+This release includes eight native MESSI manager policies and thirteen player policies. **G23** earned **104/120 points** in screening and **93/120** on fresh seeds. Run `python -m messi_manager_models g23` to try the frozen actor on a recorded observation. Every five simulated seconds it reads 32 features and issues four instructions to the team's player policy.
 
-G3 and G4 are small, frozen manager policies trained in the native MESSI football simulator. Every five simulated seconds, one actor reads 32 features and returns four continuous instructions to the team's player policy. Pick G3 to try the highest points total in this release, or G4 to try the manager whose team conceded fewer goals in its screening run.
+G11, G17, G19, G21, G22 and G23 passed the project's independent promotion test. G3 is the reference manager in that test. G4 is also available as an earlier trained policy. The [player tactics](#player-tactics) include separate registry and ratio-trained selections.
 
 ## Manager performance
 
-Each row is a full 40-match screening run against the same five frozen opponent policies, eight matches per opponent, with 20 matches in each team slot. A win earns three points and a draw earns one. All three arms within a row share seeds, opponents and team slots. “Neutral” keeps the underlying player policy and sets the four manager commands to zero. “Rule” uses a hand-written manager.
+Each manager played 40 screening matches against five frozen opponent policies, eight matches per opponent and 20 matches in each team slot. A win earns three points and a draw earns one. The controls within each row played separately on the same seeds, against the same opponents and from the same team slots. Seeds differ between generations.
 
-| Manager | Games | W–D–L | Goals for–against | Points | Points/game | Neutral | Rule |
-| --- | ---: | --- | --- | --- | ---: | ---: | ---: |
-| **G3** | 40 | 22–12–6 | 99–53 | **78/120** | 1.950 | 78 | 65 |
-| **G4** | 40 | 22–9–9 | 74–35 | **75/120** | 1.875 | 58 | 72 |
+| Manager | W–D–L | Goals for–against | Points / 120 | Neutral | Rule | Fixed half-PMPP |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| G3 | 22–12–6 | 99–53 | 78 | 78 | 65 | — |
+| G4 | 22–9–9 | 74–35 | 75 | 58 | 72 | — |
+| G11 | 25–6–9 | 83–40 | 81 | 76 | 58 | 79 |
+| G17 | 25–8–7 | 78–38 | 83 | 63 | 65 | 88 |
+| G19 | 25–11–4 | 84–41 | 86 | 71 | 69 | 83 |
+| G21 | 26–10–4 | 88–44 | 88 | 58 | 54 | 79 |
+| G22 | 26–4–10 | 90–45 | 82 | 79 | 58 | 83 |
+| **G23** | **33–5–2** | **113–31** | **104** | 63 | 56 | — |
 
-G3 tied its same-seed neutral baseline on points. G4 gained 17 over its own neutral baseline. G3 used seeds 2924002000–2924002039 and G4 used 2940001000–2940001039. The differing fixtures limit direct comparisons between generations. Both finished below the project's 81/120 checkpoint promotion threshold. A separate 40-condition fresh-seed diagnostic scored G3 at 60/120 (17–9–14, 75–65) and its neutral baseline at 44/120. These results describe native MESSI performance with the training project's fixed positional 4-3-3 player layer.
+Neutral sets all four instructions to zero. Rule uses a hand-written manager. Fixed half-PMPP holds line height, width, ball-side pressure and forward retreat at `(+0.5, −0.5, +0.5, +0.5)` throughout the match. G11 began the trainable half-PMPP series, and later generations continued from the preceding trained weights. The six champions used the released `positional_433_confirmed` player policy. G3 and G4 predate the half-PMPP comparison. G3 also earned 60 points (17–9–14, 75–65 goals) in a separate 40-condition diagnostic where neutral earned 44.
 
-The [screening results](messi_manager_models/results/screening.csv) contain all 240 fixtures for the table, including seeds, team slots, opponent IDs, scores and hashes of the archived results. The [model manifest](messi_manager_models/models/manifest.json) records the original training checkpoint and decision SHA-256, exported actor SHA-256 and exact feature order.
+The five frozen opponents for the six champions are available in the player package as `alonso_3421`, `inverted_4231`, `pivot_central_4231`, `positional_433_anchor` and `positional_433_confirmed`. [Player setup](messi_player_models/README.md)
+
+### Fresh-seed confirmation
+
+Managers reaching 81/120 in screening qualified for 40 fresh conditions. The promotion decision compares the candidate with G3 on those conditions. Fixed half-PMPP is an additional control. These rows cover the six promoted policies included in this release.
+
+| Promoted manager | W–D–L | Goals for–against | Points / 120 | G3 reference | Fixed half-PMPP |
+| --- | --- | --- | ---: | ---: | ---: |
+| G11 | 30–5–5 | 96–49 | 95 | 60 | 86 |
+| G17 | 28–6–6 | 98–44 | 90 | 70 | 72 |
+| G19 | 26–8–6 | 94–41 | 86 | 67 | 98 |
+| G21 | 29–7–4 | 90–37 | 94 | 65 | 90 |
+| G22 | 27–8–5 | 110–52 | 89 | 66 | 78 |
+| **G23** | **29–6–5** | **95–41** | **93** | 66 | — |
+
+G23 passed promotion against G3. Its fixed half-PMPP comparison was still running at the release cutoff, so both tables show a dash for that control. Each published score can be checked against the per-match seeds, seats, opponent IDs, scores and result hashes. [Screening matches](messi_manager_models/results/screening.csv) · [Fresh confirmation matches](messi_manager_models/results/confirmation.csv) · [Completed fixed half-PMPP comparisons](messi_manager_models/results/fixed_half.csv) · [Model and checkpoint hashes](messi_manager_models/models/manifest.json)
 
 ## Player tactics
 
@@ -58,12 +79,12 @@ All eight retained their challenger status. The central-pivot 1:2 model earned s
 
 ## Run a manager
 
-Install NumPy in a Python 3 environment. From the directory containing `messi_manager_models`, run an actor on a recorded observation and check both exports.
+Install NumPy in a Python 3 environment. From the directory containing `messi_manager_models`, run a manager on a recorded observation and check the exports.
 
 ```sh
 python -m pip install numpy
-python -m messi_manager_models g3
-python -m messi_manager_models g4
+python -m messi_manager_models g23
+python -m messi_manager_models --help
 python -m unittest messi_manager_models.test_models
 ```
 
@@ -75,12 +96,13 @@ import json
 from messi_manager_models.inference import GOALS, PACKAGE, load_actor, predict
 
 examples = json.loads((PACKAGE / "results" / "native_examples.json").read_text())
-actor = load_actor("g3")
-goals = predict(actor, examples[0]["features"])
+actor = load_actor("g23")
+example = next(row for row in examples if row["model"] == "g23")
+goals = predict(actor, example["features"])
 print(dict(zip(GOALS, goals)))
 ```
 
-Each 5,778-byte NPZ contains the four NumPy arrays for a deterministic float64 actor, with a 32-input, 16-unit tanh hidden layer and a four-unit tanh output. The release was replayed against all 90,621 recorded manager decisions from the 80 learned-arm screening matches. The maximum absolute difference per output from the original goal tapes was below `7e-18` on the release machine. The test replays 16 included examples across both team slots with a tolerance of `5e-8` for different numeric backends.
+Each NPZ contains four NumPy arrays for deterministic float64 inference with 32 inputs, a 16-unit tanh hidden layer and four tanh outputs. Across the six promoted managers, the exports reproduced all 544,370 recorded decisions from their 480 screening and fresh-seed matches to within `2.23e-16` per output. The model manifest gives the counts and errors by actor and stage. The bundled examples cover both team slots and can be replayed with the command above.
 
 ## Connect to a match
 
@@ -91,7 +113,7 @@ from messi_manager_models.features import observe
 from messi_manager_models.inference import load_actor, predict
 
 # Set up once per match.
-actor = load_actor("g4")
+actor = load_actor("g23")
 history = None
 elapsed_seconds = 0.0
 

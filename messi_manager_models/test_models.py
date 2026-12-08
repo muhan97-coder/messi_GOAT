@@ -19,7 +19,8 @@ class ModelTests(unittest.TestCase):
         )
         manifest = json.loads((PACKAGE / "models" / "manifest.json").read_text())
         self.assertEqual(list(FEATURE_NAMES), manifest["feature_names"])
-        for model in ("g3", "g4"):
+        self.assertEqual({r["model"] for r in examples}, set(manifest["models"]))
+        for model in manifest["models"]:
             actor = load_actor(model)
             rows = [r for r in examples if r["model"] == model]
             self.assertEqual({r["controlled_team"] for r in rows}, {0, 1})
@@ -35,39 +36,70 @@ class ModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 predict(actor, np.zeros(31))
 
+    def _tally_games(self, games):
+        self.assertEqual(len(games), 40)
+        self.assertEqual(len({r["seed"] for r in games}), 40)
+        results = Counter()
+        for row in games:
+            gf, ga = int(row["score_for"]), int(row["score_against"])
+            points = 3 if gf > ga else int(gf == ga)
+            self.assertEqual(int(row["points"]), points)
+            results[points] += 1
+        return {
+            "matches": len(games),
+            "wins": results[3],
+            "draws": results[1],
+            "losses": results[0],
+            "points": 3 * results[3] + results[1],
+            "goals_for": sum(int(row["score_for"]) for row in games),
+            "goals_against": sum(int(row["score_against"]) for row in games),
+        }
+
     def test_published_scores(self):
         manifest = json.loads((PACKAGE / "models" / "manifest.json").read_text())
-        with (PACKAGE / "results" / "screening.csv").open() as f:
-            rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 240)
-        for model, scores in manifest["models"].items():
-            subset = [r for r in rows if r["model"] == model]
-            for mode in ("evaluate", "zero", "rule"):
-                games = [r for r in subset if r["mode"] == mode]
-                self.assertEqual(len(games), 40)
-                self.assertEqual(len({r["seed"] for r in games}), 40)
-                points = Counter()
-                for row in games:
-                    gf, ga = int(row["score_for"]), int(row["score_against"])
-                    points[3 if gf > ga else 1 if gf == ga else 0] += 1
-                    self.assertEqual(
-                        int(row["points"]), 3 if gf > ga else int(gf == ga)
+        fields = {
+            "screening": {
+                "evaluate": "screen",
+                "zero": "zero_points",
+                "rule": "rule_points",
+            },
+            "confirmation": {
+                "evaluate": "confirmation",
+                "reference": "reference_points",
+            },
+        }
+        for stage, arms in fields.items():
+            with (PACKAGE / "results" / f"{stage}.csv").open() as f:
+                rows = list(csv.DictReader(f))
+            models = {
+                name: info
+                for name, info in manifest["models"].items()
+                if stage == "screening" or info.get("promoted")
+            }
+            self.assertEqual({r["model"] for r in rows}, set(models))
+            self.assertEqual({r["mode"] for r in rows}, set(arms))
+            for model, info in models.items():
+                model_rows = [r for r in rows if r["model"] == model]
+                for mode, field in arms.items():
+                    with self.subTest(stage=stage, model=model, mode=mode):
+                        games = [r for r in model_rows if r["mode"] == mode]
+                        score = self._tally_games(games)
+                        self.assertEqual(
+                            info[field],
+                            score if mode == "evaluate" else score["points"],
+                        )
+                by_condition = {
+                    (
+                        r["condition"],
+                        r["seed"],
+                        r["controlled_team"],
+                        r["kickoff_team"],
+                        r["opponent_id"],
+                        r["opponent_tactic"],
                     )
-                earned = points[3] * 3 + points[1]
-                if mode == "evaluate":
-                    s = scores["screen"]
-                    self.assertEqual(
-                        (points[3], points[1], points[0]),
-                        (s["wins"], s["draws"], s["losses"]),
-                    )
-                    self.assertEqual(earned, s["points"])
-                    for col, key in (
-                        ("score_for", "goals_for"),
-                        ("score_against", "goals_against"),
-                    ):
-                        self.assertEqual(sum(int(row[col]) for row in games), s[key])
-                else:
-                    self.assertEqual(earned, scores[f"{mode}_points"])
+                    for r in model_rows
+                }
+                self.assertEqual(len(by_condition), 40)
 
     def test_movement_keeps_protected_players_and_caps_eligible_delta(self):
         anchors = np.array([[24, 10], [15, 5], [35, -5]], dtype=np.float32)

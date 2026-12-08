@@ -87,6 +87,240 @@
         "decisions": 45324,
         "maximum_absolute_error": 6.938893903907228e-18
       }
+    },
+    "g11": {
+      "file": "g11.npz",
+      "export_sha256": "1b76da63a7964f21541a143b8971dc0cd0674a57677492a541e0284ecb27c4b5",
+      "training_checkpoint_sha256": "c30b003c32614a31aab6ec37545f0bcde66265459e16c74e21f3fa28051da603",
+      "decision_sha256": "a729100c9e7c6569853760ec6c2f9e74b529292fd0ab453341a087a1bfb1452d",
+      "training_optimizer_step": 208,
+      "screen": {
+        "draws": 6,
+        "goals_against": 40,
+        "goals_for": 83,
+        "losses": 9,
+        "matches": 40,
+        "points": 81,
+        "wins": 25
+      },
+      "zero_points": 76,
+      "rule_points": 58,
+      "promoted": true,
+      "confirmation": {
+        "draws": 5,
+        "goals_against": 49,
+        "goals_for": 96,
+        "losses": 5,
+        "matches": 40,
+        "points": 95,
+        "wins": 30
+      },
+      "reference_points": 60,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45344,
+        "maximum_absolute_error": 2.220446049250313e-16
+      },
+      "confirmation_native_goal_parity": {
+        "matches": 40,
+        "decisions": 45342,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
+    },
+    "g17": {
+      "file": "g17.npz",
+      "export_sha256": "348e9ae006513cfccfcd2c0d2e53cc7f54fb075d0266a688a1dde0896098e838",
+      "training_checkpoint_sha256": "470ef7aaa4819b4f4f917f70b819146896b0bb17c1a5654c02f711aa7a759a68",
+      "decision_sha256": "3a2c0628563e276ad3b21dd800193b8cb3787553dae966c7a79aa92e0850bd2d",
+      "training_optimizer_step": 328,
+      "screen": {
+        "draws": 8,
+        "goals_against": 38,
+        "goals_for": 78,
+        "losses": 7,
+        "matches": 40,
+        "points": 83,
+        "wins": 25
+      },
+      "zero_points": 63,
+      "rule_points": 65,
+      "promoted": true,
+      "confirmation": {
+        "draws": 6,
+        "goals_against": 44,
+        "goals_for": 98,
+        "losses": 6,
+        "matches": 40,
+        "points": 90,
+        "wins": 28
+      },
+      "reference_points": 70,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45416,
+        "maximum_absolute_error": 2.220446049250313e-16
+      },
+      "confirmation_native_goal_parity": {
+        "matches": 40,
+        "decisions": 45349,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
+    },
+    "g19": {
+      "file": "g19.npz",
+      "export_sha256": "0f65eb1f029f007f382dc227564fab9f9481ae974d078b82d52e1ecb6f37b46c",
+      "training_checkpoint_sha256": "dcea29d0d4c49279753909660a9aacbe7109914a19c5c05e498c00cc5edcff23",
+      "decision_sha256": "7037f087b0de301eedf7e170f388417147b0e1e5cb7153bf49d8b1d8f515dc59",
+      "training_optimizer_step": 368,
+      "screen": {
+        "draws": 11,
+        "goals_against": 41,
+        "goals_for": 84,
+        "losses": 4,
+        "matches": 40,
+        "points": 86,
+        "wins": 25
+      },
+      "zero_points": 71,
+      "rule_points": 69,
+      "promoted": true,
+      "confirmation": {
+        "draws": 8,
+        "goals_against": 41,
+        "goals_for": 94,
+        "losses": 6,
+        "matches": 40,
+        "points": 86,
+        "wins": 26
+      },
+      "reference_points": 67,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45359,
+        "maximum_absolute_error": 2.220446049250313e-16
+      },
+      "confirmation_native_goal_parity": {
+        "matches": 40,
+        "decisions": 45366,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
+    },
+    "g21": {
+      "file": "g21.npz",
+      "export_sha256": "aa6aaca17fd5de421ba705d8e1319ebae13f9ba7edacd074085d50d5bbf331b4",
+      "training_checkpoint_sha256": "cb23883917b5d9764656c99afd7a8881ff7c60d8ff3fa5482900f20568a0f9ea",
+      "decision_sha256": "4ea38460fde58f93157c686fd88bf0edbc4eeade1110f851da4b9486e85004d0",
+      "training_optimizer_step": 408,
+      "screen": {
+        "draws": 10,
+        "goals_against": 44,
+        "goals_for": 88,
+        "losses": 4,
+        "matches": 40,
+        "points": 88,
+        "wins": 26
+      },
+      "zero_points": 58,
+      "rule_points": 54,
+      "promoted": true,
+      "confirmation": {
+        "draws": 7,
+        "goals_against": 37,
+        "goals_for": 90,
+        "losses": 4,
+        "matches": 40,
+        "points": 94,
+        "wins": 29
+      },
+      "reference_points": 65,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45405,
+        "maximum_absolute_error": 2.220446049250313e-16
+      },
+      "confirmation_native_goal_parity": {
+        "matches": 40,
+        "decisions": 45387,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
+    },
+    "g22": {
+      "file": "g22.npz",
+      "export_sha256": "26f48bdebab5444418f23f688f8fee980c1a5a3cbbdc88acbd777331c4051663",
+      "training_checkpoint_sha256": "39c21eefbcdfcc8d0e64279d164f13e4572fbcb67f244556729cf4122628dac6",
+      "decision_sha256": "a9854aecf15a265676a8cef633910f00414300b2f91907fc23cea4fa8da961e2",
+      "training_optimizer_step": 428,
+      "screen": {
+        "draws": 4,
+        "goals_against": 45,
+        "goals_for": 90,
+        "losses": 10,
+        "matches": 40,
+        "points": 82,
+        "wins": 26
+      },
+      "zero_points": 79,
+      "rule_points": 58,
+      "promoted": true,
+      "confirmation": {
+        "draws": 8,
+        "goals_against": 52,
+        "goals_for": 110,
+        "losses": 5,
+        "matches": 40,
+        "points": 89,
+        "wins": 27
+      },
+      "reference_points": 66,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45319,
+        "maximum_absolute_error": 2.220446049250313e-16
+      },
+      "confirmation_native_goal_parity": {
+        "matches": 40,
+        "decisions": 45356,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
+    },
+    "g23": {
+      "file": "g23.npz",
+      "export_sha256": "2979ae8f0f1dae477d1e37db1b9d0fb110331f187ddc36086332c55c5e32e325",
+      "training_checkpoint_sha256": "1aeeef6b0c4c9d8f88f9993e4a6b4e071c643ef8788fb112605d78eecd4423bc",
+      "decision_sha256": "7ec8702d755e829571b85b97a1aabd711b59ab5619ce6da7f2251d8e78d88e06",
+      "training_optimizer_step": 448,
+      "screen": {
+        "draws": 5,
+        "goals_against": 31,
+        "goals_for": 113,
+        "losses": 2,
+        "matches": 40,
+        "points": 104,
+        "wins": 33
+      },
+      "zero_points": 63,
+      "rule_points": 56,
+      "promoted": true,
+      "confirmation": {
+        "draws": 6,
+        "goals_against": 41,
+        "goals_for": 95,
+        "losses": 5,
+        "matches": 40,
+        "points": 93,
+        "wins": 29
+      },
+      "reference_points": 66,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45346,
+        "maximum_absolute_error": 2.220446049250313e-16
+      },
+      "confirmation_native_goal_parity": {
+        "matches": 40,
+        "decisions": 45381,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
     }
   }
 }

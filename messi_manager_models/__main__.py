@@ -8,7 +8,8 @@ from .inference import GOALS, PACKAGE, load_actor, predict
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=("g3", "g4"))
+    manifest = json.loads((PACKAGE / "models" / "manifest.json").read_text())
+    parser.add_argument("model", choices=list(manifest["models"]))
     parser.add_argument(
         "--features", help="JSON array of 32 normalized public features"
     )
