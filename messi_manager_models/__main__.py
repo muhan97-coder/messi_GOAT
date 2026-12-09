@@ -16,7 +16,8 @@ def main():
     args = parser.parse_args()
     if args.features is None:
         rows = json.loads((PACKAGE / "results" / "native_examples.json").read_text())
-        x = next(r["features"] for r in rows if r["model"] == args.model)
+        example_model = manifest["models"][args.model].get("example_model", args.model)
+        x = next(r["features"] for r in rows if r["model"] == example_model)
     else:
         x = json.loads(args.features)
         if (

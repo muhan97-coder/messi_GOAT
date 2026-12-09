@@ -1,12 +1,12 @@
 # MESSI football managers and player tactics
 
-This release includes eight native MESSI manager policies and thirteen player policies. **G23** earned **104/120 points** in screening and **93/120** on fresh seeds. Run `python -m messi_manager_models g23` to try the frozen actor on a recorded observation. Every five simulated seconds it reads 32 features and issues four instructions to the team's player policy.
+This release includes nine learned managers, two fixed PMPP managers and thirteen player policies. **G23** earned **104/120 points** in screening and **93/120** on fresh seeds. **G24** earned **90/120** and **97/120** on its own sets of seeds. Run `python -m messi_manager_models g24` to try G24 on a recorded observation. Every five simulated seconds it reads 32 features and issues four instructions to the team's player policy. The fixed policies `pmpp_half` and `pmpp_max` use the same interface.
 
-G11, G17, G19, G21, G22 and G23 passed the project's independent promotion test. G3 is the reference manager in that test. G4 is also available as an earlier trained policy. The [player tactics](#player-tactics) include separate registry and ratio-trained selections.
+G11, G17, G19, G21, G22, G23 and G24 passed the project's independent promotion test. G3 is the reference manager in that test. G4 is also available as an earlier trained policy. The [player tactics](#player-tactics) include separate registry and ratio-trained selections.
 
 ## Manager performance
 
-Each manager played 40 screening matches against five frozen opponent policies, eight matches per opponent and 20 matches in each team slot. A win earns three points and a draw earns one. The controls within each row played separately on the same seeds, against the same opponents and from the same team slots. Seeds differ between generations.
+Each learned manager in the table played 40 screening matches against five frozen opponent policies, eight matches per opponent and 20 matches in each team slot. A win earns three points and a draw earns one. The controls within each row played separately on the same seeds, against the same opponents and from the same team slots. Seeds differ between generations.
 
 | Manager | W–D–L | Goals for–against | Points / 120 | Neutral | Rule | Fixed half-PMPP |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -17,15 +17,16 @@ Each manager played 40 screening matches against five frozen opponent policies, 
 | G19 | 25–11–4 | 84–41 | 86 | 71 | 69 | 83 |
 | G21 | 26–10–4 | 88–44 | 88 | 58 | 54 | 79 |
 | G22 | 26–4–10 | 90–45 | 82 | 79 | 58 | 83 |
-| **G23** | **33–5–2** | **113–31** | **104** | 63 | 56 | — |
+| **G23** | **33–5–2** | **113–31** | **104** | 63 | 56 | 79 |
+| G24 | 28–6–6 | 88–41 | 90 | 61 | 70 | 94 |
 
-Neutral sets all four instructions to zero. Rule uses a hand-written manager. Fixed half-PMPP holds line height, width, ball-side pressure and forward retreat at `(+0.5, −0.5, +0.5, +0.5)` throughout the match. G11 began the trainable half-PMPP series, and later generations continued from the preceding trained weights. The six champions used the released `positional_433_confirmed` player policy. G3 and G4 predate the half-PMPP comparison. G3 also earned 60 points (17–9–14, 75–65 goals) in a separate 40-condition diagnostic where neutral earned 44.
+Neutral sets all four instructions to zero. Rule uses a hand-written manager. Fixed half-PMPP holds line height, width, ball-side pressure and forward retreat at `(+0.5, −0.5, +0.5, +0.5)` throughout the match. G11 began the trainable half-PMPP series, and later generations continued from the preceding trained weights. The seven champions used the released `positional_433_confirmed` player policy. G3 and G4 predate the half-PMPP comparison. G3 also earned 60 points (17–9–14, 75–65 goals) in a separate 40-condition diagnostic where neutral earned 44.
 
-The five frozen opponents for the six champions are available in the player package as `alonso_3421`, `inverted_4231`, `pivot_central_4231`, `positional_433_anchor` and `positional_433_confirmed`. [Player setup](messi_player_models/README.md)
+The five frozen opponents for the seven champions are available in the player package as `alonso_3421`, `inverted_4231`, `pivot_central_4231`, `positional_433_anchor` and `positional_433_confirmed`. [Player setup](messi_player_models/README.md)
 
 ### Fresh-seed confirmation
 
-Managers reaching 81/120 in screening qualified for 40 fresh conditions. The promotion decision compares the candidate with G3 on those conditions. Fixed half-PMPP is an additional control. These rows cover the six promoted policies included in this release.
+Managers reaching 81/120 in screening qualified for 40 fresh conditions. The promotion decision compares the candidate with G3 on those conditions. Fixed half-PMPP is an additional control. These rows cover the seven promoted policies included in this release.
 
 | Promoted manager | W–D–L | Goals for–against | Points / 120 | G3 reference | Fixed half-PMPP |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -34,9 +35,24 @@ Managers reaching 81/120 in screening qualified for 40 fresh conditions. The pro
 | G19 | 26–8–6 | 94–41 | 86 | 67 | 98 |
 | G21 | 29–7–4 | 90–37 | 94 | 65 | 90 |
 | G22 | 27–8–5 | 110–52 | 89 | 66 | 78 |
-| **G23** | **29–6–5** | **95–41** | **93** | 66 | — |
+| G23 | 29–6–5 | 95–41 | 93 | 66 | 86 |
+| **G24** | **30–7–3** | **101–35** | **97** | 64 | 82 |
 
-G23 passed promotion against G3. Its fixed half-PMPP comparison was still running at the release cutoff, so both tables show a dash for that control. Each published score can be checked against the per-match seeds, seats, opponent IDs, scores and result hashes. [Screening matches](messi_manager_models/results/screening.csv) · [Fresh confirmation matches](messi_manager_models/results/confirmation.csv) · [Completed fixed half-PMPP comparisons](messi_manager_models/results/fixed_half.csv) · [Model and checkpoint hashes](messi_manager_models/models/manifest.json)
+Across all 14 generations from G11 to G24, the trained managers earned 1,159 points and fixed half-PMPP earned 1,177 on 560 matched primary screening conditions. The learned-minus-fixed difference was −0.032 points per match (95% interval −0.178 to +0.114). The preregistered test was inconclusive. The fresh confirmation matches above address the separate promotion decision. [Primary results by generation](messi_manager_models/results/native_cohort_screen.csv) · [Screening matches](messi_manager_models/results/screening.csv) · [Fresh confirmation matches](messi_manager_models/results/confirmation.csv) · [Fixed half-PMPP matches for the seven promoted managers](messi_manager_models/results/fixed_half.csv)
+
+### Fixed PMPP managers
+
+Both fixed managers raise the defensive line, narrow the team, increase pressure toward the ball and drop the forwards. They return the same four goals for every valid observation. The native movement adapter still caps the correction to each eligible player's movement vector at 0.20.
+
+In the separate **Brev confirmation experiment**, all three policies faced the same five opponents on the same 260 fresh conditions. Each had 780 possible points. These scores use the Brev evaluation setup and its own seeds.
+
+| Policy | Four fixed goals | W–D–L | Goals for–against | Points / 780 |
+| --- | --- | --- | --- | ---: |
+| `pmpp_half` | +0.5, −0.5, +0.5, +0.5 | 175–37–48 | 648–294 | 562 |
+| `pmpp_max` | +1, −1, +1, +1 | 173–52–35 | 627–224 | 571 |
+| Neutral control | 0, 0, 0, 0 | 110–62–88 | 475–409 | 392 |
+
+Full strength gained 0.688 points per match over neutral (paired bootstrap 95% interval +0.481 to +0.888). The full-minus-half gap was 0.035 points per match (−0.173 to +0.246), so the comparison leaves their relative strength open. [Brev match results](messi_manager_models/results/brev_fixed_pmpp.csv) · [Model and checkpoint hashes](messi_manager_models/models/manifest.json)
 
 ## Player tactics
 
@@ -83,7 +99,9 @@ Install NumPy in a Python 3 environment. From the directory containing `messi_ma
 
 ```sh
 python -m pip install numpy
-python -m messi_manager_models g23
+python -m messi_manager_models g24
+python -m messi_manager_models pmpp_half
+python -m messi_manager_models pmpp_max
 python -m messi_manager_models --help
 python -m unittest messi_manager_models.test_models
 ```
@@ -96,13 +114,13 @@ import json
 from messi_manager_models.inference import GOALS, PACKAGE, load_actor, predict
 
 examples = json.loads((PACKAGE / "results" / "native_examples.json").read_text())
-actor = load_actor("g23")
-example = next(row for row in examples if row["model"] == "g23")
+actor = load_actor("g24")
+example = next(row for row in examples if row["model"] == "g24")
 goals = predict(actor, example["features"])
 print(dict(zip(GOALS, goals)))
 ```
 
-Each NPZ contains four NumPy arrays for deterministic float64 inference with 32 inputs, a 16-unit tanh hidden layer and four tanh outputs. Across the six promoted managers, the exports reproduced all 544,370 recorded decisions from their 480 screening and fresh-seed matches to within `2.23e-16` per output. The model manifest gives the counts and errors by actor and stage. The bundled examples cover both team slots and can be replayed with the command above.
+Each NPZ contains four NumPy arrays for deterministic float64 inference with 32 inputs, a 16-unit tanh hidden layer and four tanh outputs. The fixed actors have zero output weights, so their biases determine the four instructions. G24 reproduced all 90,689 recorded decisions from its screening and confirmation matches to within `2.23e-16` per output. The model manifest gives the decision counts and output errors for each policy. The bundled examples cover both team slots and can be replayed with the command above.
 
 ## Connect to a match
 
@@ -113,7 +131,7 @@ from messi_manager_models.features import observe
 from messi_manager_models.inference import load_actor, predict
 
 # Set up once per match.
-actor = load_actor("g23")
+actor = load_actor("g24")
 history = None
 elapsed_seconds = 0.0
 

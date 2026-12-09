@@ -321,6 +321,90 @@
         "decisions": 45381,
         "maximum_absolute_error": 2.220446049250313e-16
       }
+    },
+    "g24": {
+      "file": "g24.npz",
+      "export_sha256": "ef1cff21ac4072d009aab9d3c92f894581a3dc9881a9af251edc2d4b0937e308",
+      "training_checkpoint_sha256": "fa6f7deb757792b1a958ee3f5f6223b7d5b9abc384d3080f89db6c6084ed91b3",
+      "decision_sha256": "a8443acb89e932ab3f6e17ce99f66d1d266ab2721fcf49d32efacca08756f6ea",
+      "training_optimizer_step": 468,
+      "screen": {
+        "draws": 6,
+        "goals_against": 41,
+        "goals_for": 88,
+        "losses": 6,
+        "matches": 40,
+        "points": 90,
+        "wins": 28
+      },
+      "zero_points": 61,
+      "rule_points": 70,
+      "promoted": true,
+      "confirmation": {
+        "draws": 7,
+        "goals_against": 35,
+        "goals_for": 101,
+        "losses": 3,
+        "matches": 40,
+        "points": 97,
+        "wins": 30
+      },
+      "reference_points": 64,
+      "native_goal_parity": {
+        "matches": 40,
+        "decisions": 45353,
+        "maximum_absolute_error": 2.220446049250313e-16
+      },
+      "confirmation_native_goal_parity": {
+        "matches": 40,
+        "decisions": 45336,
+        "maximum_absolute_error": 2.220446049250313e-16
+      }
+    },
+    "pmpp_half": {
+      "file": "pmpp_half.npz",
+      "export_sha256": "9f2d2a9df7c5fb48d6ea09c8f0eb276447f5f29efa6b7e21e69e3386dc9b2435",
+      "fixed_goals": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "example_model": "g24",
+      "source_checkpoint_sha256": "f877cf58b9d455a4c8f72636264e5297cd94b8afddf5ca27ca633bf37df769f6",
+      "brev_confirmation_checkpoint_sha256": "c9c19f096f2a009658ea8bd2c31263c13b0c1a856ce05a5ee7ef541a34eafb14",
+      "native_g24_screen_goal_parity": {
+        "matches": 40,
+        "decisions": 45284,
+        "maximum_absolute_error": 0.0
+      },
+      "native_g24_confirmation_goal_parity": {
+        "matches": 40,
+        "decisions": 45261,
+        "maximum_absolute_error": 0.0
+      },
+      "brev_confirmation_goal_parity": {
+        "matches": 260,
+        "decisions": 294605,
+        "maximum_absolute_error": 5.551115123125783e-17
+      }
+    },
+    "pmpp_max": {
+      "file": "pmpp_max.npz",
+      "export_sha256": "3222bb7fb40e2a1b662b4e9c89e53d83383df6eca03c4ed6767a8db110e8a3fb",
+      "fixed_goals": [
+        1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "example_model": "g24",
+      "source_checkpoint_sha256": "4f2ae307a6aa4ea1c57996a70bf0a414ee3be455370944ff32b6224e3799760c",
+      "brev_confirmation_goal_parity": {
+        "matches": 260,
+        "decisions": 295032,
+        "maximum_absolute_error": 0.0
+      }
     }
   }
 }

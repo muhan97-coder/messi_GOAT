@@ -19,8 +19,11 @@ class ModelTests(unittest.TestCase):
         )
         manifest = json.loads((PACKAGE / "models" / "manifest.json").read_text())
         self.assertEqual(list(FEATURE_NAMES), manifest["feature_names"])
-        self.assertEqual({r["model"] for r in examples}, set(manifest["models"]))
-        for model in manifest["models"]:
+        learned = {
+            name for name, info in manifest["models"].items() if "screen" in info
+        }
+        self.assertEqual({r["model"] for r in examples}, learned)
+        for model in learned:
             actor = load_actor(model)
             rows = [r for r in examples if r["model"] == model]
             self.assertEqual({r["controlled_team"] for r in rows}, {0, 1})
@@ -35,6 +38,27 @@ class ModelTests(unittest.TestCase):
                 predict(actor, np.full(32, np.nan))
             with self.assertRaises(ValueError):
                 predict(actor, np.zeros(31))
+
+    def test_fixed_models_on_single_and_batched_observations(self):
+        manifest = json.loads((PACKAGE / "models" / "manifest.json").read_text())
+        features = np.random.default_rng(24).uniform(-2, 2, (11, 32))
+        for model, strength in (("pmpp_half", 0.5), ("pmpp_max", 1.0)):
+            with self.subTest(model=model):
+                info = manifest["models"][model]
+                expected = strength * np.array([1, -1, 1, 1], dtype=np.float64)
+                self.assertEqual(info["fixed_goals"], expected.tolist())
+                self.assertIn(info["example_model"], manifest["models"])
+                actor = load_actor(model)
+                np.testing.assert_array_equal(actor["actor_w"], np.zeros((16, 4)))
+                for x in (features[0], features, features[:0]):
+                    actual = predict(actor, x)
+                    target = np.broadcast_to(expected, x.shape[:-1] + (4,))
+                    # Float32 is the native movement controller's instruction dtype.
+                    np.testing.assert_array_equal(actual.astype(np.float32), target)
+                    if strength == 1.0:
+                        np.testing.assert_array_equal(actual, target)
+                    else:
+                        np.testing.assert_allclose(actual, target, atol=1e-15, rtol=0)
 
     def _tally_games(self, games):
         self.assertEqual(len(games), 40)
@@ -74,7 +98,7 @@ class ModelTests(unittest.TestCase):
             models = {
                 name: info
                 for name, info in manifest["models"].items()
-                if stage == "screening" or info.get("promoted")
+                if (stage == "screening" and "screen" in info) or info.get("promoted")
             }
             self.assertEqual({r["model"] for r in rows}, set(models))
             self.assertEqual({r["mode"] for r in rows}, set(arms))
